@@ -1,0 +1,484 @@
+/* Root Variables & Obsidian Theme Dark Palette */
+:root {
+    --bg-main: #0a0c10;
+    --bg-panel: #12161f;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f0f4f9;
+    --text-secondary: #8b9bb4;
+    
+    /* ConsoleUI branding: Cyan */
+    --cyan-accent: #00f0ff;
+    --cyan-glow: rgba(0, 240, 255, 0.15);
+    
+    /* InputHelper branding: Emerald */
+    --green-accent: #00e676;
+    --green-glow: rgba(0, 230, 118, 0.15);
+
+    --transition-speed: 0.25s;
+}
+
+/* Global Reset & Scrollbars */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d0f12;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #232a36;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #384357;
+}
+
+/* Header styling / Glassmorphism */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    background: rgba(18, 22, 31, 0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-svg {
+    animation: float 4s ease-in-out infinite;
+}
+
+.logo-area h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 40%, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Config Path input */
+.path-config {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 320px;
+}
+
+.path-config label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.path-config input {
+    width: 100%;
+    background: rgba(10, 12, 16, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    color: var(--text-primary);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    transition: all var(--transition-speed);
+}
+
+.path-config input:focus {
+    outline: none;
+    border-color: var(--cyan-accent);
+    box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+.tooltip {
+    display: none;
+    position: absolute;
+    bottom: -32px;
+    right: 0;
+    background: #1e2530;
+    border: 1px solid var(--border-color);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.input-wrapper:hover .tooltip {
+    display: block;
+}
+
+/* Container Layout */
+.app-container {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 3rem;
+    gap: 2rem;
+    min-height: calc(100vh - 90px);
+}
+
+/* Sidebar Styling */
+.sidebar {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: all var(--transition-speed);
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--cyan-accent);
+    box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    opacity: 0.5;
+}
+
+.class-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateX(3px);
+}
+
+.tab-btn.active {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active[data-class="ConsoleUI"] {
+    border-color: var(--cyan-accent);
+    box-shadow: inset 4px 0 0 var(--cyan-accent);
+}
+
+.tab-btn.active[data-class="InputHelper"] {
+    border-color: var(--green-accent);
+    box-shadow: inset 4px 0 0 var(--green-accent);
+}
+
+.tab-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.tab-indicator.cyan { background-color: var(--cyan-accent); }
+.tab-indicator.green { background-color: var(--green-accent); }
+
+.quick-links {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.quick-links h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.quick-links a {
+    color: var(--cyan-accent);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: opacity var(--transition-speed);
+}
+
+.quick-links a:hover {
+    opacity: 0.8;
+}
+
+/* Content Area Styling */
+.content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.class-overview {
+    background: linear-gradient(135deg, var(--bg-panel) 60%, rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+}
+
+.class-overview h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.class-overview p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Method Cards */
+.methods-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.method-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform var(--transition-speed), border-color var(--transition-speed);
+}
+
+.method-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.method-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.method-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.method-name {
+    font-family: 'Fira Code', monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.method-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Link Actions (Deep Linking) */
+.ide-actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.ide-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.ide-btn.idea {
+    background: rgba(254, 40, 162, 0.1);
+    color: #fe28a2;
+    border: 1px solid rgba(254, 40, 162, 0.25);
+}
+
+.ide-btn.idea:hover {
+    background: rgba(254, 40, 162, 0.2);
+    box-shadow: 0 0 10px rgba(254, 40, 162, 0.15);
+}
+
+.ide-btn.vscode {
+    background: rgba(0, 122, 204, 0.1);
+    color: #007acc;
+    border: 1px solid rgba(0, 122, 204, 0.25);
+}
+
+.ide-btn.vscode:hover {
+    background: rgba(0, 122, 204, 0.2);
+    box-shadow: 0 0 10px rgba(0, 122, 204, 0.15);
+}
+
+/* Code block section */
+.code-container {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.copy-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-weight: 500;
+    transition: color var(--transition-speed);
+}
+
+.copy-btn:hover {
+    color: var(--text-primary);
+}
+
+pre {
+    background: #080a0e;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 0;
+}
+
+code {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: #c9d1d9;
+}
+
+/* Custom mini syntax highlights */
+.hl-keyword { color: #ff7b72; }
+.hl-type { color: #79c0ff; }
+.hl-string { color: #a5d6ff; }
+.hl-comment { color: #8b949e; }
+.hl-name { color: #d2a8ff; }
+
+/* Toast Notifications */
+.toast {
+    display: none;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #1f2937;
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+.toast.show {
+    display: block;
+    animation: fadeInOut 2.5s ease-in-out forwards;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(10px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Context & Usage metadata styling */
+.method-meta {
+    margin: 0.8rem 0 1rem 0;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid var(--cyan-accent);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.method-card.green-theme .method-meta {
+    border-left-color: var(--green-accent);
+}
+
